@@ -583,7 +583,23 @@ section:first-of-type { border-top: 0; }
 .edu, .cert {
   border-top: 1px solid var(--rule);
   padding: 18px 0;
+  display: block;
 }
+a.cert {
+  position: relative;
+  transition: padding-left 220ms ease;
+}
+a.cert:hover { padding-left: 10px; }
+a.cert:hover .name em { color: var(--ink); }
+a.cert .arrow {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: 6px;
+  transition: color 220ms, transform 220ms;
+  display: inline-block;
+}
+a.cert:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
 .edu .deg, .cert .name {
   font-family: var(--serif);
   font-size: 22px;
@@ -1023,7 +1039,7 @@ footer {
         <span class="arrow">→</span>
       </a>
       <a class="btn" href="uploads/Harsh Soni Resume.pdf" download>
-        Download résumé
+        Download Resume
         <span class="arrow">↓</span>
       </a>
       <a class="btn" href="mailto:harshsoni8100@gmail.com">
@@ -1255,18 +1271,18 @@ footer {
       </div>
       <div class="reveal">
         <h3>Certifications</h3>
-        <div class="cert">
-          <div class="name">DP-100 · <em>Azure Data Science</em></div>
-          <div class="meta">Designing & implementing data science solutions on Azure</div>
-        </div>
-        <div class="cert">
-          <div class="name">CNSS · <em>Network Security</em></div>
+        <a class="cert" href="https://learn.microsoft.com/en-us/users/harshkumarsoni-8654/credentials/605e42c9c9aae5d0" target="_blank" rel="noopener">
+          <div class="name">DP-100 · <em>Azure Data Science</em> <span class="arrow">↗</span></div>
+          <div class="meta">Designing & implementing data science solutions on Azure · Microsoft</div>
+        </a>
+        <a class="cert" href="https://www.credential.net/301c55ed-cd53-40ab-ace8-6a0b06964634" target="_blank" rel="noopener">
+          <div class="name">CNSS · <em>Network Security</em> <span class="arrow">↗</span></div>
           <div class="meta">ICSI Certified Network Security Specialist</div>
-        </div>
-        <div class="cert">
-          <div class="name">5-Day <em>Gen AI Intensive</em></div>
-          <div class="meta">Completed badge programme</div>
-        </div>
+        </a>
+        <a class="cert" href="https://www.kaggle.com/certification/badges/harsh8100/96" target="_blank" rel="noopener">
+          <div class="name">5-Day <em>Gen AI Intensive</em> <span class="arrow">↗</span></div>
+          <div class="meta">Kaggle · completed badge programme</div>
+        </a>
       </div>
     </div>
   </div>
@@ -1295,12 +1311,12 @@ footer {
             <span>+1 (210) 201-5688</span>
             <span class="arrow">→</span>
           </a>
-          <a href="#" data-placeholder="linkedin">
-            <span>LinkedIn / harshsoni</span>
+          <a href="https://www.linkedin.com/in/harshkumar-soni-31773819a/" target="_blank" rel="noopener">
+            <span>LinkedIn / harshkumar-soni</span>
             <span class="arrow">↗</span>
           </a>
-          <a href="#" data-placeholder="github">
-            <span>GitHub / harshsoni</span>
+          <a href="https://github.com/harshkumar-soni/" target="_blank" rel="noopener">
+            <span>GitHub / harshkumar-soni</span>
             <span class="arrow">↗</span>
           </a>
         </div>
@@ -1319,19 +1335,19 @@ footer {
 <!-- ───────────────── Chatbot ───────────────── -->
 <button class="chat-toggle" id="chat-open" aria-label="Ask Harsh's resume">
   <span class="ico">H</span>
-  <span>Ask my résumé</span>
+  <span>Ask my Resume</span>
 </button>
 
-<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Résumé chatbot">
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Resume chatbot">
   <div class="chat-head">
     <div class="title">
-      <span class="name">Ask Harsh's résumé</span>
+      <span class="name">Ask Harsh's Resume</span>
       <span class="sub">Powered by GPT-4o-mini</span>
     </div>
     <button class="close" id="chat-close" aria-label="Close chat">×</button>
   </div>
   <div class="chat-body" id="chat-body">
-    <div class="chat-msg bot">Hi! I'm a résumé bot trained on Harsh Soni's experience. Ask me about his ML projects, tech stack, work history, or education — I'll only answer from his résumé.</div>
+    <div class="chat-msg bot">Hi! I'm a Resume bot trained on Harsh Soni's experience. Ask me about his ML projects, tech stack, work history, or education — I'll only answer from his Resume.</div>
   </div>
   <div class="chat-suggestions" id="chat-suggestions">
     <button data-q="What are Harsh's strongest ML skills?">ML skills</button>
@@ -1343,7 +1359,7 @@ footer {
     <input id="chat-input" type="text" placeholder="Ask about experience, skills, projects…" autocomplete="off" />
     <button id="chat-send" aria-label="Send">Send</button>
   </div>
-  <div class="chat-foot">Answers strictly from résumé · No off-topic responses</div>
+  <div class="chat-foot">Answers strictly from Resume · No off-topic responses</div>
 </div>
 
 <!-- ───────────────── Tweaks ───────────────── -->
@@ -1543,35 +1559,4 @@ async function sendMsg(text) {
     hideTyping();
     if (!res.ok) {
       const errText = await res.text().catch(() => '');
-      addMsg('bot', "Sorry — the chat service hit an error (" + res.status + "). " + (errText.slice(0, 200) || ''), { error: true });
-      return;
-    }
-    const data = await res.json();
-    const reply = (data && (data.reply || data.message || data.text)) || "Sorry, I didn't get a response.";
-    addMsg('bot', reply);
-    history.push({ role: 'assistant', content: reply });
-  } catch (e) {
-    hideTyping();
-    addMsg('bot', "Couldn't reach the chat service. Please try again in a moment.", { error: true });
-  } finally {
-    chatInput.disabled = false;
-    chatSend.disabled = false;
-    chatInput.focus();
-  }
-}
-chatSend.addEventListener('click', () => sendMsg());
-chatInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendMsg();
-  }
-});
-chatSuggs.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-q]');
-  if (!b) return;
-  sendMsg(b.dataset.q);
-});
-</script>
-
-</body>
-</html>
+      addMsg('bot', "Sorry —

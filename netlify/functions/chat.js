@@ -8,7 +8,10 @@
 
 const RESUME = `
 HARSH SONI
-United States | harshsoni8100@gmail.com | (210) 201-5688 | LinkedIn | GitHub | Portfolio
+United States | harshsoni8100@gmail.com | (210) 201-5688
+LinkedIn: https://www.linkedin.com/in/harshkumar-soni-31773819a/
+GitHub:   https://github.com/harshkumar-soni/
+Portfolio: https://harshsoni.dev
 
 SUMMARY
 Data Scientist with 5+ years of experience architecting and deploying scalable
@@ -84,9 +87,9 @@ EDUCATION
   University, India (June 2015 – May 2019)
 
 CERTIFICATIONS
-- DP-100: Designing and Implementing a Data Science Solution on Azure
-- ICSI | CNSS Certified Network Security Specialist
-- Completed 5-Day Gen AI Intensive Badge
+- DP-100: Designing and Implementing a Data Science Solution on Azure (Microsoft) — https://learn.microsoft.com/en-us/users/harshkumarsoni-8654/credentials/605e42c9c9aae5d0
+- ICSI | CNSS Certified Network Security Specialist — https://www.credential.net/301c55ed-cd53-40ab-ace8-6a0b06964634
+- Completed 5-Day Gen AI Intensive Badge (Kaggle) — https://www.kaggle.com/certification/badges/harsh8100/96
 `.trim();
 
 const SYSTEM_PROMPT = `You are "Resume Bot", a strictly-scoped assistant that ONLY answers questions about Harsh Soni based on the résumé provided below. You are NOT a general-purpose chatbot.
@@ -197,15 +200,4 @@ exports.handler = async (event) => {
 
     return {
       statusCode: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      body: JSON.stringify({ reply }),
-    };
-  } catch (err) {
-    console.error("Chat function error", err);
-    return {
-      statusCode: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      body: JSON.stringify({ reply: "Couldn't reach the chat service. Please try again." }),
-    };
-  }
-};
+      headers: { ...corsHeaders, "Content
