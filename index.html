@@ -585,18 +585,12 @@ section:first-of-type { border-top: 0; }
   padding: 18px 0;
   display: block;
 }
-a.cert {
-  position: relative;
-  transition: padding-left 220ms ease;
-}
+a.cert { transition: padding-left 220ms ease; }
 a.cert:hover { padding-left: 10px; }
 a.cert:hover .name em { color: var(--ink); }
 a.cert .arrow {
-  font-family: var(--mono);
-  font-size: 14px;
-  color: var(--muted);
-  margin-left: 6px;
-  transition: color 220ms, transform 220ms;
+  font-family: var(--mono); font-size: 14px; color: var(--muted);
+  margin-left: 6px; transition: color 220ms, transform 220ms;
   display: inline-block;
 }
 a.cert:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
@@ -773,217 +767,66 @@ footer {
   .dot { animation: none; }
 }
 
-/* ───────────────── Chatbot widget ───────────────── */
+/* Chatbot widget */
 .chat-toggle {
-  position: fixed;
-  left: 18px; bottom: 18px;
-  z-index: 49;
+  position: fixed; left: 18px; bottom: 18px; z-index: 49;
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 16px 12px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: var(--ink);
-  color: var(--bg);
-  cursor: pointer;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 12px 16px 12px 14px; border-radius: 999px;
+  border: 1px solid var(--rule); background: var(--ink); color: var(--bg);
+  cursor: pointer; font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.06em; text-transform: uppercase;
   box-shadow: 0 8px 28px rgba(0,0,0,0.18);
   transition: transform 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms;
 }
 .chat-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.24); }
 .chat-toggle .ico {
-  width: 22px; height: 22px; border-radius: 50%;
-  background: var(--accent);
-  display: grid; place-items: center;
-  color: var(--ink);
-  font-size: 13px; font-weight: 600;
-  font-family: var(--serif);
-  font-style: italic;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--accent);
+  display: grid; place-items: center; color: var(--ink);
+  font-size: 13px; font-weight: 600; font-family: var(--serif); font-style: italic;
 }
 .chat-toggle.hidden { display: none; }
-
 .chat-panel {
-  position: fixed;
-  left: 18px; bottom: 18px;
-  z-index: 60;
-  width: min(380px, calc(100vw - 36px));
-  height: min(560px, calc(100vh - 120px));
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-lg);
+  position: fixed; left: 18px; bottom: 18px; z-index: 60;
+  width: min(380px, calc(100vw - 36px)); height: min(560px, calc(100vh - 120px));
+  background: var(--bg); border: 1px solid var(--rule); border-radius: var(--r-lg);
   box-shadow: 0 24px 64px rgba(0,0,0,0.18), 0 1px 0 rgba(255,255,255,0.4) inset;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-  font-family: var(--sans);
+  display: none; flex-direction: column; overflow: hidden; font-family: var(--sans);
 }
-.chat-panel.open {
-  display: flex;
-  animation: chat-in 280ms cubic-bezier(.2,.8,.2,1);
-}
-@keyframes chat-in {
-  from { opacity: 0; transform: translateY(12px) scale(0.98); }
-  to   { opacity: 1; transform: none; }
-}
+.chat-panel.open { display: flex; animation: chat-in 280ms cubic-bezier(.2,.8,.2,1); }
+@keyframes chat-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 .chat-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 18px;
-  border-bottom: 1px solid var(--rule);
-  background: var(--bg-elev);
+  padding: 16px 18px; border-bottom: 1px solid var(--rule); background: var(--bg-elev);
 }
 .chat-head .title { display: flex; flex-direction: column; gap: 2px; }
-.chat-head .title .name {
-  font-family: var(--serif); font-size: 18px; line-height: 1; color: var(--ink);
-}
-.chat-head .title .sub {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--muted);
-}
-.chat-head .close {
-  border: 0; background: transparent; color: var(--muted);
-  font-size: 22px; line-height: 1; cursor: pointer; padding: 0;
-}
+.chat-head .title .name { font-family: var(--serif); font-size: 18px; line-height: 1; color: var(--ink); }
+.chat-head .title .sub { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.chat-head .close { border: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 0; }
 .chat-head .close:hover { color: var(--ink); }
-
-.chat-body {
-  flex: 1;
-  padding: 18px;
-  overflow-y: auto;
-  display: flex; flex-direction: column; gap: 12px;
-  font-size: 14.5px; line-height: 1.5;
-}
+.chat-body { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px; line-height: 1.5; }
 .chat-body::-webkit-scrollbar { width: 6px; }
 .chat-body::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 999px; }
-
-.chat-msg {
-  max-width: 85%;
-  padding: 10px 14px;
-  border-radius: 14px;
-  word-wrap: break-word;
-  white-space: pre-wrap;
-}
-.chat-msg.bot {
-  align-self: flex-start;
-  background: var(--bg-elev);
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  border-bottom-left-radius: 4px;
-}
-.chat-msg.user {
-  align-self: flex-end;
-  background: var(--accent);
-  color: #fff;
-  border-bottom-right-radius: 4px;
-}
-.chat-msg.bot.error {
-  background: oklch(0.95 0.04 30);
-  color: oklch(0.4 0.13 30);
-  border-color: oklch(0.85 0.06 30);
-}
-:root[data-theme="dark"] .chat-msg.bot.error {
-  background: oklch(0.25 0.05 30);
-  color: oklch(0.85 0.08 30);
-  border-color: oklch(0.4 0.08 30);
-}
-
-.chat-typing {
-  align-self: flex-start;
-  display: inline-flex; gap: 4px;
-  padding: 12px 14px;
-  background: var(--bg-elev);
-  border: 1px solid var(--rule);
-  border-radius: 14px; border-bottom-left-radius: 4px;
-}
-.chat-typing span {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--muted);
-  animation: dot 1.2s infinite ease-in-out;
-}
+.chat-msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; word-wrap: break-word; white-space: pre-wrap; }
+.chat-msg.bot { align-self: flex-start; background: var(--bg-elev); border: 1px solid var(--rule); color: var(--ink); border-bottom-left-radius: 4px; }
+.chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.chat-msg.bot.error { background: oklch(0.95 0.04 30); color: oklch(0.4 0.13 30); border-color: oklch(0.85 0.06 30); }
+:root[data-theme="dark"] .chat-msg.bot.error { background: oklch(0.25 0.05 30); color: oklch(0.85 0.08 30); border-color: oklch(0.4 0.08 30); }
+.chat-typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 12px 14px; background: var(--bg-elev); border: 1px solid var(--rule); border-radius: 14px; border-bottom-left-radius: 4px; }
+.chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 1.2s infinite ease-in-out; }
 .chat-typing span:nth-child(2) { animation-delay: 0.15s; }
 .chat-typing span:nth-child(3) { animation-delay: 0.3s; }
-@keyframes dot {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-  30%           { transform: translateY(-4px); opacity: 1; }
-}
-
-.chat-suggestions {
-  display: flex; flex-wrap: wrap; gap: 6px;
-  padding: 0 18px 12px;
-}
-.chat-suggestions button {
-  font-family: var(--mono);
-  font-size: 11px; letter-spacing: 0.04em;
-  padding: 7px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: background 180ms, color 180ms, border-color 180ms;
-}
-.chat-suggestions button:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.chat-input-row {
-  display: flex; gap: 8px;
-  padding: 12px 14px 14px;
-  border-top: 1px solid var(--rule);
-  background: var(--bg);
-}
-.chat-input-row input {
-  flex: 1;
-  border: 1px solid var(--rule);
-  background: var(--bg-elev);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 14px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  outline: none;
-  transition: border-color 180ms, box-shadow 180ms;
-}
-.chat-input-row input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.chat-input-row button {
-  border: 0;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 180ms, transform 180ms;
-}
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 12px; }
+.chat-suggestions button { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); cursor: pointer; transition: background 180ms, color 180ms, border-color 180ms; }
+.chat-suggestions button:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.chat-input-row { display: flex; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid var(--rule); background: var(--bg); }
+.chat-input-row input { flex: 1; border: 1px solid var(--rule); background: var(--bg-elev); color: var(--ink); font-family: var(--sans); font-size: 14px; padding: 10px 14px; border-radius: 999px; outline: none; transition: border-color 180ms, box-shadow 180ms; }
+.chat-input-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.chat-input-row button { border: 0; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 16px; border-radius: 999px; cursor: pointer; transition: background 180ms, transform 180ms; }
 .chat-input-row button:hover { background: var(--accent); }
 .chat-input-row button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.chat-foot {
-  padding: 0 18px 12px;
-  font-family: var(--mono);
-  font-size: 10px; letter-spacing: 0.08em;
-  color: var(--muted);
-  text-align: center;
-  text-transform: uppercase;
-}
-
-@media (max-width: 480px) {
-  .chat-panel {
-    left: 8px; right: 8px; bottom: 8px;
-    width: auto;
-    height: min(80vh, 600px);
-  }
-  .chat-toggle { left: 12px; bottom: 12px; }
-}
+.chat-foot { padding: 0 18px 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--muted); text-align: center; text-transform: uppercase; }
+@media (max-width: 480px) { .chat-panel { left: 8px; right: 8px; bottom: 8px; width: auto; height: min(80vh, 600px); } .chat-toggle { left: 12px; bottom: 12px; } }
 </style>
 </head>
 <body>
@@ -1039,12 +882,12 @@ footer {
         <span class="arrow">→</span>
       </a>
       <a class="btn" href="uploads/Harsh Soni Resume.pdf" download>
-        Download Resume
+        Download resume
         <span class="arrow">↓</span>
       </a>
       <a class="btn" href="mailto:harshsoni8100@gmail.com">
         Email me
-        <span class="arrow">→</span>
+        <span class="arrow">&rarr;</span>
       </a>
     </div>
   </div>
@@ -1332,22 +1175,21 @@ footer {
   </div>
 </footer>
 
-<!-- ───────────────── Chatbot ───────────────── -->
+<!-- Chatbot -->
 <button class="chat-toggle" id="chat-open" aria-label="Ask Harsh's resume">
   <span class="ico">H</span>
   <span>Ask my Resume</span>
 </button>
-
 <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Resume chatbot">
   <div class="chat-head">
     <div class="title">
       <span class="name">Ask Harsh's Resume</span>
       <span class="sub">Powered by GPT-4o-mini</span>
     </div>
-    <button class="close" id="chat-close" aria-label="Close chat">×</button>
+    <button class="close" id="chat-close" aria-label="Close chat">&times;</button>
   </div>
   <div class="chat-body" id="chat-body">
-    <div class="chat-msg bot">Hi! I'm a Resume bot trained on Harsh Soni's experience. Ask me about his ML projects, tech stack, work history, or education — I'll only answer from his Resume.</div>
+    <div class="chat-msg bot">Hi! I'm a Resume bot trained on Harsh Soni's experience. Ask me about his ML projects, tech stack, work history, or education &mdash; I'll only answer from his Resume.</div>
   </div>
   <div class="chat-suggestions" id="chat-suggestions">
     <button data-q="What are Harsh's strongest ML skills?">ML skills</button>
@@ -1356,12 +1198,11 @@ footer {
     <button data-q="What NLP work has Harsh done?">NLP work</button>
   </div>
   <div class="chat-input-row">
-    <input id="chat-input" type="text" placeholder="Ask about experience, skills, projects…" autocomplete="off" />
+    <input id="chat-input" type="text" placeholder="Ask about experience, skills, projects&hellip;" autocomplete="off" />
     <button id="chat-send" aria-label="Send">Send</button>
   </div>
-  <div class="chat-foot">Answers strictly from Resume · No off-topic responses</div>
+  <div class="chat-foot">Answers strictly from Resume &middot; No off-topic responses</div>
 </div>
-
 <!-- ───────────────── Tweaks ───────────────── -->
 <button class="tweaks-toggle" id="tweaks-open" aria-label="Open tweaks">✦</button>
 
@@ -1491,11 +1332,8 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
 
-/* ───────────── Chatbot ───────────── */
-// Endpoint: change to your n8n webhook if you prefer that backend.
-//   const CHAT_ENDPOINT = "https://your-n8n.com/webhook/resume-chat";
+/* Chatbot */
 const CHAT_ENDPOINT = "/.netlify/functions/chat";
-
 const chatToggle = document.getElementById('chat-open');
 const chatPanel  = document.getElementById('chat-panel');
 const chatClose  = document.getElementById('chat-close');
@@ -1503,60 +1341,70 @@ const chatBody   = document.getElementById('chat-body');
 const chatInput  = document.getElementById('chat-input');
 const chatSend   = document.getElementById('chat-send');
 const chatSuggs  = document.getElementById('chat-suggestions');
-const history = []; // {role: "user"|"assistant", content: string}
-
-function openChat() {
-  chatPanel.classList.add('open');
-  chatToggle.classList.add('hidden');
-  setTimeout(() => chatInput.focus(), 200);
-}
-function closeChat() {
-  chatPanel.classList.remove('open');
-  chatToggle.classList.remove('hidden');
-}
+const chatHistory = [];
+function openChat() { chatPanel.classList.add('open'); chatToggle.classList.add('hidden'); setTimeout(() => chatInput.focus(), 200); }
+function closeChat() { chatPanel.classList.remove('open'); chatToggle.classList.remove('hidden'); }
 chatToggle.addEventListener('click', openChat);
 chatClose.addEventListener('click', closeChat);
-
-function addMsg(role, text, opts = {}) {
+function addMsg(role, text, opts) {
+  opts = opts || {};
   const el = document.createElement('div');
   el.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot');
   if (opts.error) el.classList.add('error');
   el.textContent = text;
   chatBody.appendChild(el);
   chatBody.scrollTop = chatBody.scrollHeight;
-  return el;
 }
-
 function showTyping() {
   const t = document.createElement('div');
-  t.className = 'chat-typing';
-  t.id = 'chat-typing';
+  t.className = 'chat-typing'; t.id = 'chat-typing';
   t.innerHTML = '<span></span><span></span><span></span>';
   chatBody.appendChild(t);
   chatBody.scrollTop = chatBody.scrollHeight;
 }
-function hideTyping() {
-  const t = document.getElementById('chat-typing');
-  if (t) t.remove();
-}
-
+function hideTyping() { const t = document.getElementById('chat-typing'); if (t) t.remove(); }
 async function sendMsg(text) {
   const q = (text || chatInput.value || '').trim();
   if (!q) return;
   chatInput.value = '';
-  chatInput.disabled = true;
-  chatSend.disabled = true;
+  chatInput.disabled = true; chatSend.disabled = true;
   addMsg('user', q);
-  history.push({ role: 'user', content: q });
+  chatHistory.push({ role: 'user', content: q });
   chatSuggs.style.display = 'none';
   showTyping();
   try {
     const res = await fetch(CHAT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: q, history: history.slice(-10) })
+      body: JSON.stringify({ message: q, history: chatHistory.slice(-10) })
     });
     hideTyping();
     if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      addMsg('bot', "Sorry —
+      const errText = await res.text().catch(function() { return ''; });
+      addMsg('bot', 'Sorry, the chat service hit an error (' + res.status + '). ' + (errText.slice(0, 200) || ''), { error: true });
+      return;
+    }
+    const data = await res.json();
+    const reply = (data && (data.reply || data.message || data.text)) || "Sorry, I didn't get a response.";
+    addMsg('bot', reply);
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    hideTyping();
+    addMsg('bot', "Couldn't reach the chat service. Please try again in a moment.", { error: true });
+  } finally {
+    chatInput.disabled = false; chatSend.disabled = false; chatInput.focus();
+  }
+}
+chatSend.addEventListener('click', function() { sendMsg(); });
+chatInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+});
+chatSuggs.addEventListener('click', function(e) {
+  const b = e.target.closest('button[data-q]');
+  if (!b) return;
+  sendMsg(b.dataset.q);
+});
+</script>
+
+</body>
+</html>
