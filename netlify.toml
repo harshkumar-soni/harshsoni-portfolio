@@ -1,0 +1,18 @@
+# Netlify configuration
+
+[build]
+  publish   = "."
+  functions = "netlify/functions"
+
+# Friendly URL alias: /api/chat -> /.netlify/functions/chat
+[[redirects]]
+  from   = "/api/chat"
+  to     = "/.netlify/functions/chat"
+  status = 200
+
+# SPA-style fallback: serve index.html for unknown paths (resume PDF still works)
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+  force  = false

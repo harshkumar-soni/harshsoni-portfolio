@@ -1,0 +1,13 @@
+{
+  "name": "harshsoni-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harsh Soni — personal portfolio site with résumé chatbot.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'static site — no build step'"
+  }
+}
